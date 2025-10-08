@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Property Tax Appeal Workflow App</title>
+<style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #2c3e50; }
+        .step { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        label { display: block; margin-top: 10px; }
+        input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; }
+        button { margin-top: 10px; padding: 10px 15px; background-color: #3498db; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background-color: #2980b9; }
+        .completed { background-color: #ecf0f1; }
+    </style>
+</head>
+<body>
+<h1>Property Tax Appeal Workflow</h1>
+<div class="step" id="intake">
+<h2>1. Property Intake</h2>
+<label>Address:</label><input name="address" type="text"/>
+<label>State:</label><input name="state" type="text"/>
+<label>County:</label><input name="county" type="text"/>
+<label>Owner Name:</label><input name="owner" type="text"/>
+<label>Parcel ID:</label><input name="parcel_id" type="text"/>
+<label>Consultant:</label><input name="consultant" type="text"/>
+<label>Upload Documents:</label><input multiple="" name="intake_docs" type="file"/>
+<button onclick="markComplete('intake')">Mark Complete</button>
+</div>
+<div class="step" id="deadline">
+<h2>2. Deadline Setup</h2>
+<label>Assessment Notice Date:</label><input name="notice_date" type="date"/>
+<label>Appeal Deadline:</label><input name="appeal_deadline" type="date"/>
+<label>Appeal Window (days):</label><input name="appeal_window" type="number"/>
+<button onclick="markComplete('deadline')">Mark Complete</button>
+</div>
+<div class="step" id="documents">
+<h2>3. Document Preparation</h2>
+<label>Required Documents:</label><textarea name="required_docs"></textarea>
+<label>Upload Supporting Files:</label><input multiple="" name="supporting_docs" type="file"/>
+<button onclick="markComplete('documents')">Mark Complete</button>
+</div>
+<div class="step" id="filing">
+<h2>4. Filing the Appeal</h2>
+<label>Appeal Status:</label>
+<select name="appeal_status">
+<option>Not Filed</option>
+<option>Filed</option>
+<option>Accepted</option>
+<option>Scheduled</option>
+</select>
+<label>Assessor Portal Link:</label><input name="assessor_link" type="url"/>
+<label>Filing Notes:</label><textarea name="filing_notes"></textarea>
+<button onclick="markComplete('filing')">Mark Complete</button>
+</div>
+<div class="step" id="hearing_setup">
+<h2>5. Hearing Setup</h2>
+<label>Hearing Date:</label><input name="hearing_date" type="date"/>
+<label>Assigned Consultant:</label><input name="hearing_consultant" type="text"/>
+<button onclick="markComplete('hearing_setup')">Mark Complete</button>
+</div>
+<div class="step" id="hearing_outcome">
+<h2>6. Hearing &amp; Outcome</h2>
+<label>Final Value:</label><input name="final_value" type="number"/>
+<label>Appeal Savings:</label><input name="savings" type="number"/>
+<label>Upload Decision Letter:</label><input name="decision_letter" type="file"/>
+<button onclick="markComplete('hearing_outcome')">Mark Complete</button>
+</div>
+<div class="step" id="reporting">
+<h2>7. Reporting &amp; Dashboard</h2>
+<label>Filter by State:</label><input name="filter_state" type="text"/>
+<label>Filter by County:</label><input name="filter_county" type="text"/>
+<label>Filter by Consultant:</label><input name="filter_consultant" type="text"/>
+<button>Generate Report</button>
+</div>
+<script>
+        function markComplete(stepId) {
+            const step = document.getElementById(stepId);
+            step.classList.add('completed');
+            alert(step.querySelector('h2').innerText + ' marked as complete.');
+        }
+    </script>
+
+<section id="calendar-filters">
+<h2>📅 Calendar Filters</h2>
+<form id="calendarFilterForm">
+<label for="startDate">Start Date:</label>
+<input id="startDate" name="startDate" required="" type="date"/>
+<label for="endDate">End Date:</label>
+<input id="endDate" name="endDate" required="" type="date"/>
+<select id="filterType" name="filterType">
+<option value="hearing">Hearing Date</option>
+<option value="deadline">Appeal Deadline</option>
+</select>
+<button type="submit">Apply Filter</button>
+</form>
+</section>
+
+<section id="export-options">
+<h2>📤 Export Filtered Data</h2>
+<form id="exportForm">
+<label for="exportFormat">Choose format:</label>
+<select id="exportFormat" name="exportFormat">
+<option value="csv">CSV</option>
+<option value="excel">Excel</option>
+</select>
+<button type="submit">Export</button>
+</form>
+</section>
+</body>
+</html>
